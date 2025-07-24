@@ -1,1 +1,0 @@
-/home/aachbaro/Desktop/piscine-rust/temperature_conv/target/debug/temperature_conv: /home/aachbaro/Desktop/piscine-rust/temperature_conv/src/lib.rs /home/aachbaro/Desktop/piscine-rust/temperature_conv/src/main.rs
