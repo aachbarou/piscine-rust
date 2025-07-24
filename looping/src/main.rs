@@ -7,7 +7,7 @@ fn  main(){
     let   mut guess = String::new();
     io::stdin().read_line( &mut guess).expect("Error");
     if  guess == answer {
-        println!("Number of trials:{trial}");
+        println!("Number of trials: {trial}");
         break
     }
     trial += 1 
