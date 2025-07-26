@@ -1,4 +1,4 @@
-use rand::*;
+use rand::Rng;
 
 #[derive(Debug, PartialEq)]
 pub enum Suit {
@@ -54,7 +54,7 @@ impl Rank {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub struct Card {
     pub suit: Suit,
     pub rank: Rank,
