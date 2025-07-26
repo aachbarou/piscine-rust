@@ -1,4 +1,4 @@
-use rand::Rng;
+use rand::*;
 
 #[derive(Debug, PartialEq)]
 pub enum Suit {
