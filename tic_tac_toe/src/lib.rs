@@ -2,9 +2,9 @@ pub fn tic_tac_toe(table: [[char; 3]; 3]) -> String {
     let players = ['X', 'O' ];
     for p in players {
         if horizontal(p, table) {
-            return format!("player {} won  on horizontal", p);
+            return format!("player {} won", p);
         }else if vertical(p, table) {
-            return format!("player {} won on  vertical ", p);
+            return format!("player {} won", p);
         } else if diagonals(p, table) {
             return format!("player {} won", p);
         }
