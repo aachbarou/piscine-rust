@@ -15,9 +15,12 @@ pub fn capitalize_first(input: &str) -> String {
 pub fn title_case(input: &str) -> String {
     let mut  res  = String::new();
     let  mut  inputs = input.split_whitespace();
-    for  word  in  inputs {
+    for  ( i , word)  in  inputs.clone().enumerate(){
          res.push_str(&capitalize_first(word));
-         res.push(' ');
+         if  i  !=  inputs.clone().count()  {
+            res.push(' ');
+         }
+         
     }
     res 
 }
