@@ -17,7 +17,7 @@ pub fn title_case(input: &str) -> String {
     let  mut  inputs = input.split_whitespace();
     for  ( i , word)  in  inputs.clone().enumerate(){
          res.push_str(&capitalize_first(word));
-         if  i  !=  inputs.clone().count()  {
+         if  i  !=  inputs.clone().count()- 1{
             res.push(' ');
          }
          
