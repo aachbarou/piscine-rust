@@ -21,7 +21,7 @@ pub fn title_case(input: &str) -> String {
         }else {
             res.push(char) ;
         }
-        if  char  == ' ' {
+        if  char  == ' ' || char  == '\t'  {
             cap  = true  ; 
         }else  { 
             cap  = false ; 
