@@ -13,15 +13,21 @@ pub fn capitalize_first(input: &str) -> String {
 }
 
 pub fn title_case(input: &str) -> String {
+    let  mut  cap  = false  ; 
     let mut  res  = String::new();
-    let  mut  inputs = input.split_whitespace();
-    for  ( i , word)  in  inputs.clone().enumerate(){
-         res.push_str(&capitalize_first(word));
-         if  i  !=  inputs.clone().count()- 1{
-            res.push(' ');
-         }
-         
-    }
+    for  (i  ,  char) in  input.to_string().chars().enumerate(){
+        if  i == 0  ||  cap   {
+            res.push(char.to_uppercase().next().unwrap())
+        }else {
+            res.push(char) ;
+        }
+        if  char  == ' ' {
+            cap  = true  ; 
+        }else  { 
+            cap  = false ; 
+        }
+        
+     }
     res 
 }
 
