@@ -1,21 +1,20 @@
 use std::fs::File;
-use std::io::{ErrorKind, Write};
+use std::io::{self, Write, ErrorKind};
 use std::path::Path;
 
-pub fn open_or_create<P: AsRef<Path>>(path: P, content: &str) -> File {
-    let file_result = File::open(&path);
-    match file_result {
-        Ok(file) => file,
-        Err(error) => match error.kind() {
-            ErrorKind::NotFound => {
-                let mut file = File::create(&path).expect("Failed to create the file.");
-                file.write_all(content.as_bytes())
-                    .expect("failed to write file.");
-                file
+pub fn open_or_create<P: AsRef<Path>>(path: &P, content: &str) -> io::Result<()> {
+    match File::open(path) {
+        Ok(mut file) => {
+            file.write_all(content.as_bytes())?;
+        }
+        Err(error) => {
+            if error.kind() == ErrorKind::NotFound {
+                let mut file = File::create(path)?;
+                file.write_all(content.as_bytes())?;
+            } else {
+                return Err(error);
             }
-            other_error => {
-                panic!("kayn Error  {:?}", other_error);
-            }
-        },
+        }
     }
+    Ok(())
 }
