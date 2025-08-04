@@ -1,4 +1,4 @@
-pub fn scytale_cipher(input: String, columns: u32) -> String {
+pub fn scytale_cipher(input: &str, columns: u32) -> String {
     let rows = (input.len() as f64 / columns as f64).ceil() as usize;
     let mut chars: Vec<char> = input.chars().collect();
     let mut rs: String = String::new();
@@ -11,7 +11,6 @@ pub fn scytale_cipher(input: String, columns: u32) -> String {
             let i = (row * columns as usize) + col;
             rs.push(chars[i]);
         }
-        println!("");
     }
     rs.trim().to_string()
 }
