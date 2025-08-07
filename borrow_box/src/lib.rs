@@ -18,10 +18,10 @@ impl GameSession {
 
     pub fn read_winner(&self) -> Option<&(String, u32)> {
         let winning_score = (self.nb_games / 2) +1;
-        if self.p1.1 >= winning_score {
+        if self.p1.1 >= winning_score && self.p2.1 <=  winning_score {
             return Some(&self.p1);
         }
-        if self.p2.1 >= winning_score {
+        if self.p2.1 >= winning_score && self.p1.1 <=  winning_score {
             return Some(&self.p2);
         }
         None
