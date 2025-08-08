@@ -16,7 +16,7 @@ impl Node {
     }
 
     pub fn rm_all_ref(&mut self, element: Rc<String>) {
-        self.ref_list.retain(|rc| rc != &element);
+        self.ref_list.retain(|rc| !Rc::ptr_eq(&rc  ,&element));
     }
 }
 
