@@ -17,20 +17,24 @@ impl GameSession {
     }
 
     pub fn read_winner(&self) -> Option<&(String, u32)> {
-        let winning_score = (self.nb_games / 2) +1;
-        if self.p1.1 >= winning_score && self.p2.1 <=  winning_score {
+      
+        if self.p1.1 > self.p2.1  {
             return Some(&self.p1);
         }
-        if self.p2.1 >= winning_score && self.p1.1 <=  winning_score {
+        if self.p2.1 >  self.p1.1 {
             return Some(&self.p2);
         }
         None
     }
 
     pub fn update_score(&mut self, user_name: &str) {
-        if self.read_winner().is_some() {
-            return;
-        }
+          let winning_score = (self.nb_games / 2) +1;
+          if self.p1.1  >= winning_score ||  self.p2.1 >=  winning_score { 
+            return 
+          } 
+        // if self.read_winner().is_some() {
+        //     return;
+        // }
          if self.p1.0 == user_name {
             self.p1.1 += 1;
         } else if self.p2.0 == user_name {
