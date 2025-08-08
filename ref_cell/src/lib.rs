@@ -23,8 +23,8 @@ impl Tracker {
             
         } else {
             *self.value.borrow_mut() = count;
-             let percentage = (count * 100) / self.max;
-            if percentage > 70.0 as  usize {
+            let percentage = ((count as f64 * 100.0) / self.max as f64).floor();
+            if percentage > 70.0  {
              let  mut   oldmsj  = self.messages.borrow().clone();
                   oldmsj.push(String::from(format!("Warning: You have used up over {:.0}% of your quota!", percentage)));
                 *self.messages.borrow_mut() =  oldmsj.clone() ;
@@ -33,7 +33,7 @@ impl Tracker {
     }
  pub fn peek(&self, value: &Rc<i32>) {
         let count = Rc::strong_count(value);
-        let percentage = (count as f64 / self.max as f64) * 100.0;
+        let percentage = ((count as f64 * 100.0) / self.max as f64).floor();
         let    mut oldmsj  = self.messages.borrow().clone();
         oldmsj.push(String::from(format!("Info: This value would use {:.0}% of your quota", percentage)));
         *self.messages.borrow_mut() =  oldmsj.clone() ;

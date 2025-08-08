@@ -41,5 +41,4 @@ fn main() {
         .iter()
         .for_each(|msg| println!("{}", msg));
 
-    //test_two()
 }
