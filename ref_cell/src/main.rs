@@ -40,4 +40,6 @@ fn main() {
         .borrow()
         .iter()
         .for_each(|msg| println!("{}", msg));
+
+    //test_two()
 }
