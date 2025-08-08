@@ -3,27 +3,26 @@ use std::cell::RefCell;
 #[derive(Debug)]
 pub struct Tracker{
     pub messages: RefCell<Vec<String>>,
-    pub value: usize,
+    pub value: RefCell<usize>,
     pub max: usize,
 }
 impl Tracker {
      pub fn new(max: usize) -> Self {
         Tracker {
             messages:  RefCell::new(Vec::new()), 
-            value: 0,
+            value: RefCell::new(0),
             max,
         }
     }
-   pub fn set_value(&mut self, value: &Rc<i32>) {
+   pub fn set_value(&self, value: &Rc<i32>) {
         let count = Rc::strong_count(value);
-        
         if count > self.max {
             let   mut  oldmsj  = self.messages.borrow().clone();
             oldmsj.push(String::from("Error: You can't go over your quota!"));
             *self.messages.borrow_mut() =  oldmsj.clone() ;
             
         } else {
-            self.value = count;
+            *self.value.borrow_mut() = count;
             let percentage = (count as f64 / self.max as f64) * 100.0;
             if percentage > 70.0 {
              let  mut   oldmsj  = self.messages.borrow().clone();
@@ -32,7 +31,7 @@ impl Tracker {
             }
         }
     }
- pub fn peek(&mut self, value: &Rc<i32>) {
+ pub fn peek(&self, value: &Rc<i32>) {
         let count = Rc::strong_count(value);
         let percentage = (count as f64 / self.max as f64) * 100.0;
         let    mut oldmsj  = self.messages.borrow().clone();
