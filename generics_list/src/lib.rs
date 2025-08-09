@@ -16,13 +16,15 @@ impl<T> List<T> {
     }
 }
 
-    pub fn push(&mut self, value: T) {
+    pub fn push(&mut self, value: T) -> Option<T>  {
         let  oldhead  = self.head.take() ;
        let  nnode = Box::new(Node{
             value  :  value , 
             next : oldhead  
        });
-       self.head  =  Some(nnode) 
+       self.head  =  Some(nnode) ;
+      // self.head.take()
+      None 
     }
 
     pub fn pop(&mut self) ->  Option<T>  {
@@ -33,8 +35,6 @@ impl<T> List<T> {
     }else {
         None 
     }
-    //self.head  = None 
-      // if Some(node) 
     }
 
      pub fn len(&self) -> usize {
