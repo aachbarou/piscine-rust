@@ -25,7 +25,7 @@ impl AppendStr for StringValue {
          }
           fn append_number(&mut self, nb_to_append: f64) -> Self{
             let mut new_string = self.value.clone();
-        new_string.push_str(&nb_to_append.to_string());
+        new_string.push_str(&nb_to_append.abs().to_string());
         self.value = new_string;
        self.clone()
           }
