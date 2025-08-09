@@ -1,6 +1,8 @@
+use std::mem;
+
 #[derive(Clone, Debug)]
 pub struct List<T> {
-    pub head: Option<Box<Node<T>>>,
+    pub head: Box<Node<T>>,
 }
 
 #[derive(Clone, Debug)]
@@ -9,42 +11,37 @@ pub struct Node<T> {
     pub next: Option<Box<Node<T>>>,
 }
 
-impl<T> List<T> {
+impl<T : Default > List<T> {
     pub fn new() -> List<T> {
-    List {
-        head : None 
-    }
-}
-
-    pub fn push(&mut self, value: T)  {
-        let  oldhead  = self.head.take() ;
-       let  nnode = Box::new(Node{
-            value  :  value , 
-            next : oldhead  
-       });
-       self.head  =  Some(nnode) ;
-      
-    }
-
-    pub fn pop(&mut self) ->  Option<T>  {
-        let last  = self.head.take() ;
-       if let Some(mut node) = last {
-        self.head = node.next.take();
-        Some(node.value)
-    }else {
-        None 
-    }
-    }
-
-     pub fn len(&self) -> usize {
-        let mut count = 0;
-        let mut current_node = &self.head;
-
-        while let Some(node) = current_node {
-            count += 1;
-            current_node = &node.next;
+        List {
+            head: Box::new(Node { value : T::default() , next: None }),
         }
+    }
 
+     pub fn push(&mut self, value: T) {
+        let new_node = Box::new(Node { value, next: None });
+        let old_head = mem::replace(&mut self.head, new_node);
+        self.head.next = Some(old_head);
+    }
+
+    pub fn pop(&mut self) -> Option<T> {
+        match self.head.next.take() {
+            Some(next_node) => {
+                let old_head = std::mem::replace(&mut self.head, next_node);
+                Some(old_head.value)
+            }
+            None => None, 
+        }
+    }
+
+    pub fn len(&self) -> usize {
+        let mut count = 0; 
+        let mut current = &self.head;
+
+        while let Some(ref next) = current.next {
+            count += 1;
+            current = next;
+        }
         count
     }
 }
