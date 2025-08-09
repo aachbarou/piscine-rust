@@ -18,17 +18,20 @@ impl<T> List<T> {
 
     pub fn push(&mut self, value: T) {
         let  oldhead  = self.head.take() ;
-       let  Nnode = Box::new(Node{
+       let  nnode = Box::new(Node{
             value  :  value , 
             next : oldhead  
        });
-       self.head  =  Some(Nnode) 
+       self.head  =  Some(nnode) 
     }
 
-    pub fn pop(&mut self) {
+    pub fn pop(&mut self) ->  Option<T>  {
         let last  = self.head.take() ;
        if let Some(mut node) = last {
         self.head = node.next.take();
+        Some(node.value)
+    }else {
+        None 
     }
     //self.head  = None 
       // if Some(node) 
