@@ -66,6 +66,4 @@ impl<'a> Drop for Thread<'a> {
     fn drop(&mut self) {
         self.parent.drop_thread(self.pid);
     } 
-
-   
 }
