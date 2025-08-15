@@ -1,5 +1,5 @@
   use std::ops::{Add, Sub};
-#[derive(Debug)]
+#[derive(Debug ,  PartialEq)]
 pub struct Matrix(pub Vec<Vec<i64>>);
 
 
